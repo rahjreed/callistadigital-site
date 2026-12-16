@@ -1,13 +1,13 @@
 import React, { useLayoutEffect } from 'react';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Braces, Camera, Gamepad2, Globe2,
-  House, Layers3, Mail, MonitorSmartphone, Plane, HeartPulse, Workflow,
+  House, Layers3, Mail, MonitorSmartphone, Plane, HeartPulse, Workflow, Check, PenLine, ShieldCheck,
 } from 'lucide-react';
 import { email, projects, tools } from './site.js';
 
 const navigation = [
   ['Home', '/'],
-  ['Services', '/#services'],
+  ['Services & Pricing', '/#services'],
   ['Our Work', '/#work'],
   ['Creator Tools', '/tools'],
   ['About', '/#about'],
@@ -87,63 +87,95 @@ function ProjectCard({ project }) {
   </article>;
 }
 
+const packageFeatures = [
+  'Custom design built around your brand',
+  'Responsive website for desktop, tablet and mobile',
+  'Clear service pages and customer inquiry calls to action',
+  'Blog and article publishing workspace',
+  'Basic search-friendly page structure and metadata',
+  'Hosting and ongoing maintenance through Callista Digital',
+];
+
+function WebsiteOffer() {
+  return <section className="band" id="services" aria-labelledby="services-title">
+    <div className="shell section">
+      <p className="eyebrow">01 / Your digital home</p>
+      <h2 id="services-title">A website that works<br />as hard as you do.</h2>
+      <p className="intro">A professionally designed home for your business, with a straightforward price and a partner to keep it running.</p>
+      <div className="agency-offer">
+        <div className="offer-details">
+          <p className="eyebrow">The custom website &amp; blog package</p>
+          <h3>Built for your business.<br />Designed around your brand.</h3>
+          <div className="offer-features">{packageFeatures.map(feature => <div key={feature}><Check size={20} aria-hidden="true" /><span>{feature}</span></div>)}</div>
+        </div>
+        <div className="offer-price">
+          <span className="eyebrow">Standard package</span>
+          <div className="price-number">$997</div>
+          <p className="price-caption">One-time design &amp; setup</p>
+          <div className="price-divider" />
+          <div className="maintenance-price">$50<span> / month</span></div>
+          <p className="price-caption">Hosting &amp; ongoing maintenance</p>
+          <a className="button primary" href="#contact">Request a consultation <ArrowRight size={19} aria-hidden="true" /></a>
+          <p className="fine-print">Scope is agreed before work begins. Domain purchases, extensive integrations, e-commerce and custom software are quoted separately.</p>
+        </div>
+      </div>
+      <div className="editor-highlight">
+        <div className="editor-icon"><PenLine size={30} aria-hidden="true" /></div>
+        <div><h3>Your voice. Your content.</h3><p>Publish your own articles through a dedicated editor portal. Share your expertise, update your audience and grow your online presence without having to write code or hire a designer for every new post.</p></div>
+      </div>
+      <p className="eyebrow more-services">Beyond websites / Custom project inquiries</p>
+      <div className="service-grid">
+        {services.filter(([,title]) => title !== 'Websites & landing pages').map(([Icon,title,description]) => <article className="service-card" key={title}><Icon aria-hidden="true" size={24}/><h3>{title}</h3><p>{description}</p></article>)}
+      </div>
+    </div>
+  </section>;
+}
+
 function Home() {
   return <>
     <section className="hero">
       <div className="hero-art" aria-hidden="true" />
       <div className="shell hero-copy">
-        <p className="eyebrow"><span className="signal" /> Independent web & software studio</p>
-        <h1>Websites, Apps &amp; Digital Tools That <em>Move Business Forward.</em></h1>
-        <p className="lede">We build modern websites, custom applications, and practical digital solutions that help businesses grow, connect with customers, and work smarter.</p>
+        <p className="eyebrow"><span className="signal" /> Custom websites · Real business solutions</p>
+        <h1>Your business deserves <em>a better website.</em></h1>
+        <p className="lede">We design custom websites and blogs that help businesses look professional, earn trust and turn visitors into conversations. We build it, you make it yours.</p>
         <div className="actions">
-          <a className="button primary" href="#contact">Start Your Project <ArrowRight aria-hidden="true" size={19} /></a>
-          <a className="button secondary" href="#work">Explore Our Work <ArrowDown aria-hidden="true" size={18} /></a>
+          <a className="button primary" href="#contact">Request a consultation <ArrowRight aria-hidden="true" size={19} /></a>
+          <a className="button secondary" href="#services">See pricing <ArrowDown aria-hidden="true" size={18} /></a>
         </div>
       </div>
     </section>
 
-    <section className="band" id="services" aria-labelledby="services-title">
-      <div className="shell section">
-        <p className="eyebrow">01 / Services</p>
-        <h2 id="services-title">What we build</h2>
-        <p className="intro">From a first impression on the web to the software your customers use every day.</p>
-        <div className="service-grid">
-          {services.map(([Icon, title, description]) => <article className="service-card" key={title}>
-            <Icon aria-hidden="true" size={24} />
-            <h3>{title}</h3>
-            <p>{description}</p>
-          </article>)}
-        </div>
-      </div>
-    </section>
+    <WebsiteOffer />
 
     <section className="shell section" id="work" aria-labelledby="work-title">
       <p className="eyebrow">02 / Portfolio</p>
       <h2 id="work-title">Selected work</h2>
-      <p className="intro">Explore our technology brands and live examples of the sites, apps, and interactive experiences we build.</p>
-      <div className="project-grid">{projects.map(project => <ProjectCard key={project.name} project={project} />)}</div>
+      <p className="intro">Explore our own technology brands and live examples of the design, software and interactive experiences we create.</p>
+      <div className="project-grid">{[...projects].sort((a,b) => Number(b.name === 'Travel Pro X') - Number(a.name === 'Travel Pro X')).map(project => <ProjectCard key={project.name} project={project} />)}</div>
     </section>
 
-    <section className="band" aria-labelledby="creator-title">
-      <div className="shell section split">
-        <div>
-          <p className="eyebrow">03 / Creator tools</p>
-          <h2 id="creator-title">Useful tools for everyday work</h2>
-          <p className="intro">Try our free video teleprompter and see what’s in development.</p>
-          <a className="text-link" href="/tools">Browse Creator Tools <ArrowRight aria-hidden="true" size={18} /></a>
-        </div>
-        <div className="tool-teaser">
-          <Camera aria-hidden="true" size={32} />
-          <span className="status available">Available Now</span>
-          <h3>Mr. Prompterson</h3>
-          <p>A free online teleprompter for video creators.</p>
-        </div>
+    <section className="band" aria-labelledby="process-title">
+      <div className="shell section">
+        <p className="eyebrow">03 / The process</p>
+        <h2 id="process-title">From idea to launch.</h2>
+        <div className="process-grid">{[['01','Consultation','Tell us about your business, customers and goals. We agree on the project scope and price.'],['02','Design & build','We create your custom website, prepare the editor and present the design for your review.'],['03','Launch & support','Once approved, we launch the site and show you how to publish articles. Ongoing hosting and maintenance keep your site supported.']].map(([number,title,description]) => <article className="service-card" key={number}><span className="step-number">{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
       </div>
+    </section>
+
+    <section className="shell section split" aria-labelledby="creator-title">
+      <div>
+        <p className="eyebrow">04 / Creator tools</p>
+        <h2 id="creator-title">Useful tools for everyday work</h2>
+        <p className="intro">Try our free video teleprompter and explore our creator utilities.</p>
+        <a className="text-link" href="/tools">Browse Creator Tools <ArrowRight aria-hidden="true" size={18} /></a>
+      </div>
+      <div className="tool-teaser"><Camera aria-hidden="true" size={32}/><span className="status available">Available Now</span><h3>Mr. Prompterson</h3><p>A free online teleprompter for video creators.</p></div>
     </section>
 
     <section className="shell section split" id="about" aria-labelledby="about-title">
       <div>
-        <p className="eyebrow">04 / About</p>
+        <p className="eyebrow">05 / About</p>
         <h2 id="about-title">About Callista Digital</h2>
       </div>
       <div className="about-copy">
@@ -154,12 +186,13 @@ function Home() {
 
     <section className="band" id="contact" aria-labelledby="contact-title">
       <div className="shell section contact">
-        <p className="eyebrow">05 / Contact</p>
-        <h2 id="contact-title">Tell us about your project</h2>
-        <p className="intro">Share what you’re building, who it’s for, and what you’d like it to accomplish.</p>
-        <a className="button primary" href={'mailto:' + email + '?subject=Callista%20Digital%20project%20inquiry'}>
-          <Mail aria-hidden="true" size={19} /> {email}
+        <p className="eyebrow">06 / Contact</p>
+        <h2 id="contact-title">Let’s build your next website.</h2>
+        <p className="intro">Tell us about your business and the website you have in mind. We’ll discuss your goals, scope and the right next step.</p>
+        <a className="button primary" href={'mailto:' + email + '?subject=Callista%20Digital%20website%20consultation&body=Business%20name%3A%0ACurrent%20website%20(if%20any)%3A%0AProject%20goals%3A%0APreferred%20time%20to%20talk%3A'}>
+          <Mail aria-hidden="true" size={19} /> Request a consultation
         </a>
+        <p className="contact-note">Opens your email app · {email}</p>
       </div>
     </section>
   </>;
