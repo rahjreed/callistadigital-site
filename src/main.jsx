@@ -7,6 +7,6 @@ const root = document.getElementById("root");
 
 ReactDOM.createRoot(root).render(
   <React.StrictMode>
-    <App toolsPage={root.dataset.page === "tools"} />
+    <App page={root.dataset.page} />
   </React.StrictMode>
 );
