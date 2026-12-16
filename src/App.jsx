@@ -6,6 +6,7 @@ import {
 import { email, projects, tools } from './site.js';
 import { demos, ExampleCards, Examples, StudioBlog, DemoSite } from './AgencyPages.jsx';
 import CoastCompass from './CoastCompass.jsx';
+import OakAnchor from './OakAnchor.jsx';
 
 const navigation = [
   ['Home', '/'],
@@ -208,6 +209,7 @@ export default function App({page='home'}) {
   useLayoutEffect(() => { document.getElementById(window.location.hash.slice(1))?.scrollIntoView(); }, []);
   const demo=demos.find(d=>'demo-'+d.id===page);
   if(page==='demo-travel')return <CoastCompass/>;
+  if(page==='demo-home')return <OakAnchor/>;
   if(demo)return <DemoSite demo={demo}/>;
   const Page=({home:Home,tools:CreatorTools,examples:Examples,services:OtherServices,projects:Projects,blog:StudioBlog,contact:ContactPage})[page]||Home;
   return <><a className="skip" href="#main">Skip to content</a><Header page={page}/><main id="main" tabIndex={-1}><Page/></main><Footer/></>;
