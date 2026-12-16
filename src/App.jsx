@@ -11,7 +11,7 @@ import Stillwell from './Stillwell.jsx';
 
 const navigation = [
   ['Home', '/'],
-  ['Services & Pricing', '/#services'],
+  ['Pricing', '/#pricing'],
   ['Examples', '/examples'],
   ['Other Services', '/services'],
   ['Our Projects', '/projects'],
@@ -103,11 +103,11 @@ const packageFeatures = [
 ];
 
 function WebsiteOffer() {
-  return <section className="band" id="services" aria-labelledby="services-title">
+  return <section className="band" id="pricing" aria-labelledby="services-title">
     <div className="shell section">
-      <p className="eyebrow">01 / Your digital home</p>
-      <h2 id="services-title">A website that works<br />as hard as you do.</h2>
-      <p className="intro">A professionally designed home for your business, with a straightforward price and a partner to keep it running.</p>
+      <p className="eyebrow">06 / Your investment</p>
+      <h2 id="services-title">Your next step starts here.</h2>
+      <p className="intro">Custom design, a publishing workspace and ongoing support in one straightforward package.</p>
       <div className="agency-offer">
         <div className="offer-details">
           <p className="eyebrow">The custom website &amp; blog package</p>
@@ -125,10 +125,7 @@ function WebsiteOffer() {
           <p className="fine-print">Scope is agreed before work begins. Domain purchases, extensive integrations, e-commerce and custom software are quoted separately.</p>
         </div>
       </div>
-      <div className="editor-highlight">
-        <div className="editor-icon"><PenLine size={30} aria-hidden="true" /></div>
-        <div><h3>Your voice. Your content.</h3><p>Publish your own articles through a dedicated editor portal. Share your expertise, update your audience and grow your online presence without having to write code or hire a designer for every new post.</p></div>
-      </div>
+
     </div>
   </section>;
 }
@@ -143,33 +140,55 @@ function Home() {
         <p className="lede">We design custom websites and blogs that help businesses look professional, earn trust and turn visitors into conversations. We build it, you make it yours.</p>
         <div className="actions">
           <a className="button primary" href="/contact">Request a consultation <ArrowRight aria-hidden="true" size={19} /></a>
-          <a className="button secondary" href="#services">See pricing <ArrowDown aria-hidden="true" size={18} /></a>
+          <a className="button secondary" href="#work">Explore website examples <ArrowDown aria-hidden="true" size={18} /></a>
         </div>
       </div>
     </section>
 
-    <WebsiteOffer />
+    <section className="band" id="services" aria-labelledby="value-title">
+      <div className="shell section">
+        <p className="eyebrow">01 / More than a website</p>
+        <h2 id="value-title">Give your business a place<br/>to <em className="value-gold">grow.</em></h2>
+        <p className="intro">Social media helps people discover you. Your website gives them a destination where they can understand your services, explore your expertise and take the next step — without getting distracted by someone else's content.</p>
+        <div className="value-grid">
+          {[[Globe2,'Make the right first impression','Present your business with a cohesive visual identity, clear messaging and a professional experience that reflects the quality of your work.'],[PenLine,'Become a useful resource','Answer common customer questions with articles that demonstrate your knowledge, support sales conversations and give people a reason to return.'],[Workflow,'Turn attention into conversations','Give every video, social post, referral and business card a clear destination with service information and an easy way to contact you.'],[ShieldCheck,'Keep your focus on your business','Work with one studio for design, hosting and agreed ongoing maintenance instead of piecing together a website on your own.']].map(([Icon,title,desc])=><article className="value-card" key={title}><span><Icon size={28} aria-hidden="true"/></span><h3>{title}</h3><p>{desc}</p></article>)}
+        </div>
+        <div className="value-manifesto"><p className="eyebrow">Your brand deserves its own home</p><h3>Don't just send people to a profile.<br/><em className="value-gold">Send them somewhere that represents you.</em></h3></div>
+      </div>
+    </section>
 
     <section className="shell section" id="work" aria-labelledby="work-title">
       <p className="eyebrow">02 / Website &amp; blog examples</p>
       <h2 id="work-title">See what we can build for you.</h2>
-      <p className="intro">Explore three demo websites with different design styles and fully browsable sample articles. Your website is designed around your own brand.</p>
+      <p className="intro">See the difference between a generic template and a design with its own personality. Explore three interactive demo sites, from cinematic travel editorial to founder-led personal brands. These are examples of our design capabilities, not client projects.</p>
       <ExampleCards />
       <a className="text-link" href="/examples">Explore all website examples <ArrowRight size={18}/></a>
     </section>
 
+    <section className="band" aria-labelledby="editor-title">
+      <div className="shell section value-editor">
+        <div><p className="eyebrow">03 / Your content. Your control.</p><h2 id="editor-title">A website that doesn't<br/>stand still.</h2><p className="intro">Your expertise is one of your greatest assets. Your website should make it easy to share it. Our package includes a dedicated article editor, so you can build a library of useful content without asking a designer to publish every post.</p><div className="value-ticks">{['Turn frequently asked questions into helpful articles','Share industry insights, announcements and advice','Give your social content a permanent destination','Keep your site relevant as your business evolves'].map(t=><p key={t}><Check size={19} aria-hidden="true"/>{t}</p>)}</div></div>
+        <div className="editor-concept" aria-label="Illustrative concept of the article publishing workspace">
+          <div className="editor-top"><span><i/><i/><i/></span><span>ARTICLE WORKSPACE</span><span className="editor-draft">Draft</span></div>
+          <div className="editor-body"><p className="eyebrow">Your next article</p><strong>Share what you know.</strong><div className="editor-image"><PenLine size={34} aria-hidden="true"/><span>Article cover image</span></div><div className="editor-lines"><i/><i/><i/></div><div className="editor-bottom"><span>Write · Review · Publish</span><span className="editor-publish">Publish article <ArrowRight size={14}/></span></div></div>
+          <p className="editor-concept-label">Illustrative editor concept · final workspace in development</p>
+        </div>
+      </div>
+    </section>
+    <section className="shell section" aria-labelledby="included-title"><p className="eyebrow">04 / Everything working together</p><h2 id="included-title">Designed for today.<br/><em className="value-gold">Built to keep working.</em></h2><p className="intro">A complete website foundation, not just a beautiful homepage.</p><div className="value-grid included-grid">{[[MonitorSmartphone,'Responsive design','A cohesive experience across phones, tablets and desktop screens.'],[Layers3,'A custom brand experience','Layout, typography, color and imagery tailored to your business.'],[Globe2,'Search-friendly foundations','Clear page structure and basic metadata to help search engines understand your content.'],[PenLine,'Your article workspace','A dedicated place to create and publish your own blog content.'],[Mail,'Clear inquiry pathways','Purposeful calls to action that help interested visitors contact your business.'],[ShieldCheck,'Hosting and maintenance','Ongoing hosting and agreed maintenance through Callista Digital.']].map(([Icon,title,desc])=><article className="value-card" key={title}><span><Icon size={26} aria-hidden="true"/></span><h3>{title}</h3><p>{desc}</p></article>)}</div></section>
+
     <section className="band" aria-labelledby="process-title">
       <div className="shell section">
-        <p className="eyebrow">03 / The process</p>
+        <p className="eyebrow">05 / The process</p>
         <h2 id="process-title">From idea to launch.</h2>
         <div className="process-grid">{[['01','Consultation','Tell us about your business, customers and goals. We agree on the project scope and price.'],['02','Design & build','We create your custom website, prepare the editor and present the design for your review.'],['03','Launch & support','Once approved, we launch the site and show you how to publish articles. Ongoing hosting and maintenance keep your site supported.']].map(([number,title,description]) => <article className="service-card" key={number}><span className="step-number">{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
       </div>
     </section>
 
-    <section className="shell section split" aria-labelledby="more-title"><div><p className="eyebrow">04 / Beyond websites</p><h2 id="more-title">Need something more?</h2><p className="intro">We also design custom software, customer portals and interactive experiences.</p><a className="text-link" href="/services">Explore other services <ArrowRight size={18}/></a></div><div className="tool-teaser"><PenLine size={32}/><h3>From our blog</h3><p>Ideas to help your business build a stronger online presence.</p><a className="text-link" href="/blog">Read the journal <ArrowRight size={18}/></a></div></section>
+    <section className="shell section split" aria-labelledby="more-title"><div><p className="eyebrow">More from Callista Digital</p><h2 id="more-title">Need something more?</h2><p className="intro">We also design custom software, customer portals and interactive experiences.</p><a className="text-link" href="/services">Explore other services <ArrowRight size={18}/></a></div><div className="tool-teaser"><PenLine size={32}/><h3>From our blog</h3><p>Ideas to help your business build a stronger online presence.</p><a className="text-link" href="/blog">Read the journal <ArrowRight size={18}/></a></div></section>
     <section className="shell section split" id="about" aria-labelledby="about-title">
       <div>
-        <p className="eyebrow">05 / About</p>
+        <p className="eyebrow">About the studio</p>
         <h2 id="about-title">About Callista Digital</h2>
       </div>
       <div className="about-copy">
@@ -178,9 +197,11 @@ function Home() {
       </div>
     </section>
 
+    <WebsiteOffer />
+
     <section className="band" id="contact" aria-labelledby="contact-title">
       <div className="shell section contact">
-        <p className="eyebrow">06 / Contact</p>
+        <p className="eyebrow">07 / Contact</p>
         <h2 id="contact-title">Let’s build your next website.</h2>
         <p className="intro">Tell us about your business and the website you have in mind. We’ll discuss your goals, scope and the right next step.</p>
         <a className="button primary" href={'mailto:' + email + '?subject=Callista%20Digital%20website%20consultation&body=Business%20name%3A%0ACurrent%20website%20(if%20any)%3A%0AProject%20goals%3A%0APreferred%20time%20to%20talk%3A'}>
