@@ -4,14 +4,17 @@ import {
   House, Layers3, Mail, MonitorSmartphone, Plane, HeartPulse, Workflow, Check, PenLine, ShieldCheck,
 } from 'lucide-react';
 import { email, projects, tools } from './site.js';
+import { demos, ExampleCards, Examples, StudioBlog, DemoSite } from './AgencyPages.jsx';
 
 const navigation = [
   ['Home', '/'],
   ['Services & Pricing', '/#services'],
-  ['Our Work', '/#work'],
+  ['Examples', '/examples'],
+  ['Other Services', '/services'],
+  ['Our Projects', '/projects'],
+  ['Blog', '/blog'],
   ['Creator Tools', '/tools'],
-  ['About', '/#about'],
-  ['Contact', '/#contact'],
+  ['Contact', '/contact'],
 ];
 
 const services = [
@@ -30,13 +33,13 @@ function Brand() {
   </a>;
 }
 
-function Header({ toolsPage }) {
+function Header({ page }) {
   return <header className="header">
     <div className="shell header-inner">
       <Brand />
       <nav aria-label="Main navigation">
         {navigation.map(([label, url]) => (
-          <a key={label} href={url} aria-current={url === (toolsPage ? '/tools' : '/') ? 'page' : undefined}>{label}</a>
+          <a key={label} href={url} aria-current={url === (page === 'home' ? '/' : '/' + page) ? 'page' : undefined}>{label}</a>
         ))}
       </nav>
     </div>
@@ -115,17 +118,13 @@ function WebsiteOffer() {
           <div className="price-divider" />
           <div className="maintenance-price">$50<span> / month</span></div>
           <p className="price-caption">Hosting &amp; ongoing maintenance</p>
-          <a className="button primary" href="#contact">Request a consultation <ArrowRight size={19} aria-hidden="true" /></a>
+          <a className="button primary" href="/contact">Request a consultation <ArrowRight size={19} aria-hidden="true" /></a>
           <p className="fine-print">Scope is agreed before work begins. Domain purchases, extensive integrations, e-commerce and custom software are quoted separately.</p>
         </div>
       </div>
       <div className="editor-highlight">
         <div className="editor-icon"><PenLine size={30} aria-hidden="true" /></div>
         <div><h3>Your voice. Your content.</h3><p>Publish your own articles through a dedicated editor portal. Share your expertise, update your audience and grow your online presence without having to write code or hire a designer for every new post.</p></div>
-      </div>
-      <p className="eyebrow more-services">Beyond websites / Custom project inquiries</p>
-      <div className="service-grid">
-        {services.filter(([,title]) => title !== 'Websites & landing pages').map(([Icon,title,description]) => <article className="service-card" key={title}><Icon aria-hidden="true" size={24}/><h3>{title}</h3><p>{description}</p></article>)}
       </div>
     </div>
   </section>;
@@ -140,7 +139,7 @@ function Home() {
         <h1>Your business deserves <em>a better website.</em></h1>
         <p className="lede">We design custom websites and blogs that help businesses look professional, earn trust and turn visitors into conversations. We build it, you make it yours.</p>
         <div className="actions">
-          <a className="button primary" href="#contact">Request a consultation <ArrowRight aria-hidden="true" size={19} /></a>
+          <a className="button primary" href="/contact">Request a consultation <ArrowRight aria-hidden="true" size={19} /></a>
           <a className="button secondary" href="#services">See pricing <ArrowDown aria-hidden="true" size={18} /></a>
         </div>
       </div>
@@ -149,10 +148,11 @@ function Home() {
     <WebsiteOffer />
 
     <section className="shell section" id="work" aria-labelledby="work-title">
-      <p className="eyebrow">02 / Portfolio</p>
-      <h2 id="work-title">Selected work</h2>
-      <p className="intro">Explore our own technology brands and live examples of the design, software and interactive experiences we create.</p>
-      <div className="project-grid">{[...projects].sort((a,b) => Number(b.name === 'Travel Pro X') - Number(a.name === 'Travel Pro X')).map(project => <ProjectCard key={project.name} project={project} />)}</div>
+      <p className="eyebrow">02 / Website &amp; blog examples</p>
+      <h2 id="work-title">See what we can build for you.</h2>
+      <p className="intro">Explore three fictional businesses with different design styles and fully browsable sample articles. Your website is designed around your own brand.</p>
+      <ExampleCards />
+      <a className="text-link" href="/examples">Explore all website examples <ArrowRight size={18}/></a>
     </section>
 
     <section className="band" aria-labelledby="process-title">
@@ -163,16 +163,7 @@ function Home() {
       </div>
     </section>
 
-    <section className="shell section split" aria-labelledby="creator-title">
-      <div>
-        <p className="eyebrow">04 / Creator tools</p>
-        <h2 id="creator-title">Useful tools for everyday work</h2>
-        <p className="intro">Try our free video teleprompter and explore our creator utilities.</p>
-        <a className="text-link" href="/tools">Browse Creator Tools <ArrowRight aria-hidden="true" size={18} /></a>
-      </div>
-      <div className="tool-teaser"><Camera aria-hidden="true" size={32}/><span className="status available">Available Now</span><h3>Mr. Prompterson</h3><p>A free online teleprompter for video creators.</p></div>
-    </section>
-
+    <section className="shell section split" aria-labelledby="more-title"><div><p className="eyebrow">04 / Beyond websites</p><h2 id="more-title">Need something more?</h2><p className="intro">We also design custom software, customer portals and interactive experiences.</p><a className="text-link" href="/services">Explore other services <ArrowRight size={18}/></a></div><div className="tool-teaser"><PenLine size={32}/><h3>From our blog</h3><p>Ideas to help your business build a stronger online presence.</p><a className="text-link" href="/blog">Read the journal <ArrowRight size={18}/></a></div></section>
     <section className="shell section split" id="about" aria-labelledby="about-title">
       <div>
         <p className="eyebrow">05 / About</p>
@@ -209,17 +200,13 @@ function CreatorTools() {
   </section>;
 }
 
-export default function App({ toolsPage }) {
-  useLayoutEffect(() => {
-    // Cross-page fragment links can arrive before React mounts their targets.
-    const target = document.getElementById(window.location.hash.slice(1));
-    target?.scrollIntoView();
-  }, []);
-
-  return <>
-    <a className="skip" href="#main">Skip to content</a>
-    <Header toolsPage={toolsPage} />
-    <main id="main" tabIndex={-1}>{toolsPage ? <CreatorTools /> : <Home />}</main>
-    <Footer />
-  </>;
+function OtherServices(){return <section className="shell section agency-page"><p className="eyebrow">Custom digital solutions</p><h1>Beyond the website.</h1><p className="intro">Need software tailored to your business? These services are individually scoped and quoted.</p><div className="service-grid">{services.map(([Icon,title,description])=><article className="service-card" key={title}><Icon size={24}/><h3>{title}</h3><p>{description}</p></article>)}</div><a className="button primary page-cta" href="/contact">Discuss your project <ArrowRight size={18}/></a></section>}
+function Projects(){return <section className="shell section agency-page"><p className="eyebrow">Built by Callista Digital</p><h1>Our projects.</h1><p className="intro">Explore the software and technology brands we create in-house. These are our own products, not client case studies.</p><div className="project-grid">{[...projects].sort((a,b)=>Number(b.name==='Travel Pro X')-Number(a.name==='Travel Pro X')).map(project=><ProjectCard key={project.name} project={project}/>)}</div></section>}
+function ContactPage(){return <section className="shell section agency-page contact"><p className="eyebrow">Let’s get to work</p><h1>Tell us about your business.</h1><p className="intro">Whether you need a custom website and blog or a more advanced software solution, start with a consultation.</p><a className="button primary" href={'mailto:'+email+'?subject=Callista%20Digital%20consultation&body=Business%20name%3A%0AProject%20goals%3A%0APreferred%20time%20to%20talk%3A'}><Mail size={19}/> Request a consultation</a><p className="contact-note">Opens your email app · {email}</p></section>}
+export default function App({page='home'}) {
+  useLayoutEffect(() => { document.getElementById(window.location.hash.slice(1))?.scrollIntoView(); }, []);
+  const demo=demos.find(d=>'demo-'+d.id===page);
+  if(demo)return <DemoSite demo={demo}/>;
+  const Page=({home:Home,tools:CreatorTools,examples:Examples,services:OtherServices,projects:Projects,blog:StudioBlog,contact:ContactPage})[page]||Home;
+  return <><a className="skip" href="#main">Skip to content</a><Header page={page}/><main id="main" tabIndex={-1}><Page/></main><Footer/></>;
 }
