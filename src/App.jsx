@@ -151,7 +151,7 @@ function Home() {
     <section className="shell section" id="work" aria-labelledby="work-title">
       <p className="eyebrow">02 / Website &amp; blog examples</p>
       <h2 id="work-title">See what we can build for you.</h2>
-      <p className="intro">Explore three fictional businesses with different design styles and fully browsable sample articles. Your website is designed around your own brand.</p>
+      <p className="intro">Explore three demo websites with different design styles and fully browsable sample articles. Your website is designed around your own brand.</p>
       <ExampleCards />
       <a className="text-link" href="/examples">Explore all website examples <ArrowRight size={18}/></a>
     </section>
